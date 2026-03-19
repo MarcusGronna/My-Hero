@@ -1,12 +1,12 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
-
 
 public class GameManager : MonoBehaviour
 {
     public Button WinButton;
+    public Button LossButton;
+
     public int MaxItems = 4;
     public TMP_Text HealthText;
     public TMP_Text ItemText;
@@ -20,47 +20,64 @@ public class GameManager : MonoBehaviour
 
 
     private int _itemsCollected = 0;
-    private int _playerHP = 10;
+    private int _playerHP = 1;
 
-    public int Items { 
-        get { return _itemsCollected; } 
-        set { 
+    public int Items
+    {
+        get { return _itemsCollected; }
+        set
+        {
             _itemsCollected = value;
             ItemText.text = "Items: " + Items;
 
             if (_itemsCollected >= MaxItems)
             {
-                ProgressText.text = "You've found all the items!";
+                UpdateScene("You've found all the items!");
 
                 WinButton.gameObject.SetActive(true);
-
-                Time.timeScale = 0f;
             }
             else
             {
                 ProgressText.text = "Item found, only" + (MaxItems - _itemsCollected) + "more to go!";
             }
 
-            Debug.LogFormat("Items: {0}", _itemsCollected); 
-        } 
+            Debug.LogFormat("Items: {0}", _itemsCollected);
+        }
     }
 
     public void RestartScene()
     {
-        SceneManager.LoadScene(0);
-        Time.timeScale = 1f;
+        Utilities.RestartLevel();
     }
 
-    public int HP { 
-        get 
-        { 
-            return _playerHP; 
+    private void UpdateScene(string progressText)
+    {
+        ProgressText.text = progressText;
+        Time.timeScale = 0f;
+    }
+
+    public int HP
+    {
+        get
+        {
+            return _playerHP;
         }
-        set 
+        set
         {
             _playerHP = value;
             HealthText.text = "Health: " + HP;
             Debug.LogFormat("Lives: {0}", _playerHP);
+
+            if (_playerHP <= 0)
+            {
+                UpdateScene("You lost all your lives!");
+
+                LossButton.gameObject.SetActive(true);
+            }
+            else
+            {
+                ProgressText.text = "Ouch... that's got to hurt!";
+            }
         }
     }
 
