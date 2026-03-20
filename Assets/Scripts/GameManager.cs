@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour, IManager
 {
     public Button WinButton;
     public Button LossButton;
@@ -12,12 +12,25 @@ public class GameManager : MonoBehaviour
     public TMP_Text ItemText;
     public TMP_Text ProgressText;
 
+    private string _state;
+
+    public string State { 
+        get { return _state; }
+        set { _state = value; }
+    }
+
     void Start()
     {
         ItemText.text += _itemsCollected;
         HealthText.text += _playerHP;
+        Initialize();
     }
 
+    public void Initialize()
+    {
+        _state = "Game manager initialized...";
+        Debug.Log(State);
+    }
 
     private int _itemsCollected = 0;
     private int _playerHP = 1;
@@ -47,7 +60,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartScene()
     {
-        Utilities.RestartLevel();
+        Utilities.RestartLevel(0);
     }
 
     private void UpdateScene(string progressText)
