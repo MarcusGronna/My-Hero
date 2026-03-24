@@ -5,7 +5,7 @@ public class ItemBehavior : MonoBehaviour
     public GameManager GameManager;
     void Start()
     {
-        GameManager = GameObject.Find("GameManager")
+        GameManager = GameObject.Find("Game Manager")
             .GetComponent<GameManager>();    
     }
 
