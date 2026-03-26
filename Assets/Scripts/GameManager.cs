@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using CustomExtensions;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour, IManager
 {
@@ -11,6 +13,8 @@ public class GameManager : MonoBehaviour, IManager
     public TMP_Text HealthText;
     public TMP_Text ItemText;
     public TMP_Text ProgressText;
+
+    public Stack<Loot> LootStack = new Stack<Loot>();
 
     private string _state;
 
@@ -29,7 +33,15 @@ public class GameManager : MonoBehaviour, IManager
     public void Initialize()
     {
         _state = "Game manager initialized...";
+
+        _state.FancyDebug();
         Debug.Log(State);
+
+        LootStack.Push(new Loot("Sword of Doom", 5));
+        LootStack.Push(new Loot("HP Boost", 1));
+        LootStack.Push(new Loot("Golden Key", 3));
+        LootStack.Push(new Loot("Pair of Winged Boots", 2));
+        LootStack.Push(new Loot("Mythril Bracers", 4));
     }
 
     private int _itemsCollected = 0;
@@ -98,6 +110,11 @@ public class GameManager : MonoBehaviour, IManager
     void Update()
     {
 
+    }
+
+    public void PrintLootReport()
+    {
+        Debug.LogFormat("There are {0} random loot items waiting for you!", LootStack.Count);
     }
 }
 
