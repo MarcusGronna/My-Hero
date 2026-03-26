@@ -14,11 +14,19 @@ public class ItemBehavior : MonoBehaviour
         if (collision.gameObject.name == "Player")
         {
             Destroy(transform.gameObject);
-            
+
             GameManager.HP++;
             GameManager.Items += 1;
 
             Debug.Log("Item collected!");
+
+            GameManager.PrintLootReport();
+
+            foreach (Loot loot in GameManager.LootStack)
+            {
+                Debug.Log(loot.Name);
+            }
+
         }
     }
 
