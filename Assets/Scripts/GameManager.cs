@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using CustomExtensions;
 using System.Collections.Generic;
+using System.Linq;
+using System;
 
 public class GameManager : MonoBehaviour, IManager
 {
@@ -28,6 +30,7 @@ public class GameManager : MonoBehaviour, IManager
         ItemText.text += _itemsCollected;
         HealthText.text += _playerHP;
         Initialize();
+
     }
 
     public void Initialize()
@@ -81,6 +84,7 @@ public class GameManager : MonoBehaviour, IManager
         Time.timeScale = 0f;
     }
 
+
     public int HP
     {
         get
@@ -118,6 +122,22 @@ public class GameManager : MonoBehaviour, IManager
         var nextItem = LootStack.Peek();
         Debug.LogFormat("You got a {0}! You've got a good chance of finding a {1} next!", currentItem, nextItem);
         Debug.LogFormat("There are {0} random loot items waiting for you!", LootStack.Count);
+        FilterLoot();
+    }
+
+    public void FilterLoot()
+    {
+        var loot = LootStack.Where(item => LootPredicate(item)).ToList();
+        
+        foreach (var item in loot)
+        {
+            Debug.Log($"The filtered loot item is {item.Name}");
+        }
+    }
+
+    public bool LootPredicate(Loot item)
+    {
+        return item.Rarity >= 3;
     }
 }
 
