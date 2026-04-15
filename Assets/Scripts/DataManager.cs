@@ -1,10 +1,13 @@
+using System;
 using System.IO;
+using TMPro;
 using UnityEngine;
 
 public class DataManager : MonoBehaviour, IManager
 {
     private string _dataPath;
     private string _state;
+    private string _textFile;
 
     public string State
     {
@@ -15,6 +18,7 @@ public class DataManager : MonoBehaviour, IManager
     void Awake()
     {
         _dataPath = Application.persistentDataPath + "/Player_Data/";
+        _textFile = _dataPath + "Save_Data.txt";
 
         Debug.Log(_dataPath);
     }
@@ -32,6 +36,9 @@ public class DataManager : MonoBehaviour, IManager
         NewDirectory();
         //FilesystemInfo();
         //DeleteDirectory();
+
+        NewTextFile();
+        UpdateTextFile();
     }
 
     public void FilesystemInfo()
@@ -65,4 +72,29 @@ public class DataManager : MonoBehaviour, IManager
         Directory.Delete(_dataPath);
         Debug.Log("Directory successfully deleted!");
     }
+
+    public void NewTextFile()
+    {
+        if (File.Exists(_textFile))
+        {
+            Debug.Log("File already exists...");
+            return;
+        }
+
+        File.WriteAllText(_textFile, "<SAVE DATA>\n");
+        Debug.Log("New file created!");
+    }
+
+    public void UpdateTextFile()
+    {
+        if (!File.Exists(_textFile))
+        {
+            Debug.Log("File doesn't exist...");
+            return;
+        }
+
+        File.AppendAllText(_textFile, $"Game started: {DateTime.Now}\n");
+        Debug.Log("File updated successfully!");
+    }
+
 }
