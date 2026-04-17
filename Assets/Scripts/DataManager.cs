@@ -1,10 +1,11 @@
 using System;
 using System.IO;
-using TMPro;
 using UnityEngine;
+using System.Xml;
 
 public class DataManager : MonoBehaviour, IManager
 {
+    private string _xmlLevelProgress;
     private string _dataPath;
     private string _state;
     private string _textFile;
@@ -18,6 +19,7 @@ public class DataManager : MonoBehaviour, IManager
 
     void Awake()
     {
+        _xmlLevelProgress = _dataPath + "Progress_Data.xlm";
         _dataPath = Application.persistentDataPath + "/Player_Data/";
         _textFile = _dataPath + "Save_Data.txt";
         _streamingTextFile = _dataPath + "Streaming_Save_Data.txt";
@@ -44,7 +46,12 @@ public class DataManager : MonoBehaviour, IManager
 
         WriteToStream(_streamingTextFile);
 
+        ReadFromStream(_streamingTextFile);
+
         //ReadFromFile(_textFile);
+
+        WriteToXML(_xmlLevelProgress);
+
     }
 
     public void FilesystemInfo()
@@ -130,4 +137,41 @@ public class DataManager : MonoBehaviour, IManager
         streamWriter.Close();
         Debug.Log("File contents updated StreamWriter!");
     }
+
+    public void ReadFromStream(string filename)
+    {
+        if (!File.Exists(filename))
+        {
+            Debug.Log("File doesn't exist...");
+            return;
+        }
+
+        StreamReader streamReader = new StreamReader(filename);
+        Debug.Log(streamReader.ReadToEnd());
+    }
+
+    public void WriteToXML(string filename)
+    {
+        if (!File.Exists(filename))
+        {
+            FileStream xmlStream = File.Create(filename);
+
+            XmlWriter xmlWriter = XmlWriter.Create(xmlStream);
+
+            xmlWriter.WriteStartDocument();
+
+            xmlWriter.WriteStartElement("level_progress");
+
+            for (int i = 1; i < 5; i++)
+            {
+                xmlWriter.WriteElementString("level", "Level-" + i);
+            }
+
+            xmlWriter.WriteEndElement();
+
+            xmlWriter.Close();
+            xmlStream.Close();
+        }
+    }
+
 }
