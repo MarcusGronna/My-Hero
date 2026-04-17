@@ -8,6 +8,7 @@ public class DataManager : MonoBehaviour, IManager
     private string _dataPath;
     private string _state;
     private string _textFile;
+    private string _streamingTextFile;
 
     public string State
     {
@@ -19,6 +20,7 @@ public class DataManager : MonoBehaviour, IManager
     {
         _dataPath = Application.persistentDataPath + "/Player_Data/";
         _textFile = _dataPath + "Save_Data.txt";
+        _streamingTextFile = _dataPath + "Streaming_Save_Data.txt";
 
         Debug.Log(_dataPath);
     }
@@ -39,6 +41,10 @@ public class DataManager : MonoBehaviour, IManager
 
         NewTextFile();
         UpdateTextFile();
+
+        WriteToStream(_streamingTextFile);
+
+        //ReadFromFile(_textFile);
     }
 
     public void FilesystemInfo()
@@ -97,4 +103,31 @@ public class DataManager : MonoBehaviour, IManager
         Debug.Log("File updated successfully!");
     }
 
+    public void ReadFromFile(string filename)
+    {
+        if (!File.Exists(filename))
+        {
+            return;
+        }
+
+        Debug.Log(File.ReadAllText(filename));
+    }
+
+    public void WriteToStream(string filename)
+    {
+        if (!File.Exists(filename))
+        {
+            StreamWriter newStream = File.CreateText(filename);
+
+            newStream.WriteLine("<Save Data> for MY HERO\n");
+            newStream.Close();
+            Debug.Log("New file created with StreamWriter");
+        }
+
+        StreamWriter streamWriter = File.AppendText(filename);
+
+        streamWriter.WriteLine("Game ended: " + DateTime.Now);
+        streamWriter.Close();
+        Debug.Log("File contents updated StreamWriter!");
+    }
 }
