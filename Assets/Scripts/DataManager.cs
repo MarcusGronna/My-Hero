@@ -4,6 +4,7 @@ using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
 using UnityEngine;
+using System.Text;
 
 public class DataManager : MonoBehaviour, IManager
 {
@@ -19,6 +20,7 @@ public class DataManager : MonoBehaviour, IManager
         new Weapon("Butterfly knives", 25),
         new Weapon("Brass Knuckles", 15)
     };
+    private string _jsonWeapons;
 
     public string State
     {
@@ -33,7 +35,7 @@ public class DataManager : MonoBehaviour, IManager
         _textFile = _dataPath + "Save_Data.txt";
         _streamingTextFile = _dataPath + "Streaming_Save_Data.txt";
         _xmlWeapons = _dataPath + "WeaponInventory.xml";
-
+        _jsonWeapons = _dataPath + "WeaponJson.json";
 
         Debug.Log(_dataPath);
     }
@@ -65,6 +67,8 @@ public class DataManager : MonoBehaviour, IManager
 
         SerializeXML();
         DeserializeXML();
+
+        SerializeJSON();
     }
 
     public void FilesystemInfo()
@@ -212,6 +216,17 @@ public class DataManager : MonoBehaviour, IManager
                     Debug.LogFormat($"Weapon: {weapon.Name} - Damage: {weapon.Damage}");
                 }
             }
+        }
+    }
+
+    public void SerializeJSON()
+    {
+        Weapon sword = new Weapon("Sword of Doom", 100);
+        string jsonString = JsonUtility.ToJson(sword, true);
+        
+        using (StreamWriter stream = File.CreateText(_jsonWeapons))
+        {
+            stream.WriteLine(jsonString);
         }
     }
 }
