@@ -69,6 +69,7 @@ public class DataManager : MonoBehaviour, IManager
         DeserializeXML();
 
         SerializeJSON();
+        DeserializeJSON();
     }
 
     public void FilesystemInfo()
@@ -229,6 +230,24 @@ public class DataManager : MonoBehaviour, IManager
         using (StreamWriter stream = File.CreateText(_jsonWeapons))
         {
             stream.WriteLine(jsonString);
+        }
+    }
+
+    public void DeserializeJSON()
+    {
+        if (File.Exists(_jsonWeapons))
+        {
+            using (StreamReader stream = new StreamReader(_jsonWeapons))
+            {
+                var jsonString = stream.ReadToEnd();
+
+                var weaponData = JsonUtility.FromJson<WeaponShop>(jsonString);
+
+                foreach (var weapon in weaponData.inventory)
+                {
+                    Debug.LogFormat($"Weapon: {weapon.Name} - Damage: {weapon.Damage}");
+                }
+            }
         }
     }
 }
