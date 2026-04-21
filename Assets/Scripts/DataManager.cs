@@ -4,6 +4,7 @@ using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
 using UnityEngine;
+using System.Text;
 
 public class DataManager : MonoBehaviour, IManager
 {
@@ -19,6 +20,7 @@ public class DataManager : MonoBehaviour, IManager
         new Weapon("Butterfly knives", 25),
         new Weapon("Brass Knuckles", 15)
     };
+    private string _jsonWeapons;
 
     public string State
     {
@@ -33,7 +35,7 @@ public class DataManager : MonoBehaviour, IManager
         _textFile = _dataPath + "Save_Data.txt";
         _streamingTextFile = _dataPath + "Streaming_Save_Data.txt";
         _xmlWeapons = _dataPath + "WeaponInventory.xml";
-
+        _jsonWeapons = _dataPath + "WeaponJson.json";
 
         Debug.Log(_dataPath);
     }
@@ -65,6 +67,9 @@ public class DataManager : MonoBehaviour, IManager
 
         SerializeXML();
         DeserializeXML();
+
+        SerializeJSON();
+        DeserializeJSON();
     }
 
     public void FilesystemInfo()
@@ -208,6 +213,37 @@ public class DataManager : MonoBehaviour, IManager
                 var weapons = (List<Weapon>)xmlSerializer.Deserialize(stream);
 
                 foreach (var weapon in weapons)
+                {
+                    Debug.LogFormat($"Weapon: {weapon.Name} - Damage: {weapon.Damage}");
+                }
+            }
+        }
+    }
+
+    public void SerializeJSON()
+    {
+        WeaponShop shop = new WeaponShop();
+        shop.inventory = weaponInventory;
+
+        string jsonString = JsonUtility.ToJson(shop, true);
+        
+        using (StreamWriter stream = File.CreateText(_jsonWeapons))
+        {
+            stream.WriteLine(jsonString);
+        }
+    }
+
+    public void DeserializeJSON()
+    {
+        if (File.Exists(_jsonWeapons))
+        {
+            using (StreamReader stream = new StreamReader(_jsonWeapons))
+            {
+                var jsonString = stream.ReadToEnd();
+
+                var weaponData = JsonUtility.FromJson<WeaponShop>(jsonString);
+
+                foreach (var weapon in weaponData.inventory)
                 {
                     Debug.LogFormat($"Weapon: {weapon.Name} - Damage: {weapon.Damage}");
                 }
