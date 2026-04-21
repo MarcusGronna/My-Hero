@@ -1,9 +1,9 @@
 using System;
-using System.IO;
 using System.Collections.Generic;
-using UnityEngine;
+using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
+using UnityEngine;
 
 public class DataManager : MonoBehaviour, IManager
 {
@@ -63,6 +63,8 @@ public class DataManager : MonoBehaviour, IManager
 
         WriteToXML(_xmlLevelProgress);
 
+        SerializeXML();
+        DeserializeXML();
     }
 
     public void FilesystemInfo()
@@ -192,6 +194,24 @@ public class DataManager : MonoBehaviour, IManager
         using (FileStream stream = File.Create(_xmlWeapons))
         {
             xmlSerializer.Serialize(stream, weaponInventory);
+        }
+    }
+
+    public void DeserializeXML()
+    {
+        if (File.Exists(_xmlWeapons))
+        {
+            var xmlSerializer = new XmlSerializer(typeof(List<Weapon>));
+
+            using (FileStream stream = File.OpenRead(_xmlWeapons))
+            {
+                var weapons = (List<Weapon>)xmlSerializer.Deserialize(stream);
+
+                foreach (var weapon in weapons)
+                {
+                    Debug.LogFormat($"Weapon: {weapon.Name} - Damage: {weapon.Damage}");
+                }
+            }
         }
     }
 }
