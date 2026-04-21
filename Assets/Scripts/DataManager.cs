@@ -1,14 +1,24 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
-using TMPro;
+using System.Xml;
+using System.Xml.Serialization;
 using UnityEngine;
 
 public class DataManager : MonoBehaviour, IManager
 {
+    private string _xmlLevelProgress;
     private string _dataPath;
     private string _state;
     private string _textFile;
     private string _streamingTextFile;
+    private string _xmlWeapons;
+    private List<Weapon> weaponInventory = new List<Weapon>
+    {
+        new Weapon("Sword of Doom", 100),
+        new Weapon("Butterfly knives", 25),
+        new Weapon("Brass Knuckles", 15)
+    };
 
     public string State
     {
@@ -19,8 +29,11 @@ public class DataManager : MonoBehaviour, IManager
     void Awake()
     {
         _dataPath = Application.persistentDataPath + "/Player_Data/";
+        _xmlLevelProgress = _dataPath + "Progress_Data.xml";
         _textFile = _dataPath + "Save_Data.txt";
         _streamingTextFile = _dataPath + "Streaming_Save_Data.txt";
+        _xmlWeapons = _dataPath + "WeaponInventory.xml";
+
 
         Debug.Log(_dataPath);
     }
@@ -44,7 +57,14 @@ public class DataManager : MonoBehaviour, IManager
 
         WriteToStream(_streamingTextFile);
 
+        ReadFromStream(_streamingTextFile);
+
         //ReadFromFile(_textFile);
+
+        WriteToXML(_xmlLevelProgress);
+
+        SerializeXML();
+        DeserializeXML();
     }
 
     public void FilesystemInfo()
@@ -129,5 +149,69 @@ public class DataManager : MonoBehaviour, IManager
         streamWriter.WriteLine("Game ended: " + DateTime.Now);
         streamWriter.Close();
         Debug.Log("File contents updated StreamWriter!");
+    }
+
+    public void ReadFromStream(string filename)
+    {
+        if (!File.Exists(filename))
+        {
+            Debug.Log("File doesn't exist...");
+            return;
+        }
+
+        StreamReader streamReader = new StreamReader(filename);
+        Debug.Log(streamReader.ReadToEnd());
+    }
+
+    public void WriteToXML(string filename)
+    {
+        if (!File.Exists(filename))
+        {
+            FileStream xmlStream = File.Create(filename);
+
+            XmlWriter xmlWriter = XmlWriter.Create(xmlStream);
+
+            xmlWriter.WriteStartDocument();
+
+            xmlWriter.WriteStartElement("level_progress");
+
+            for (int i = 1; i < 5; i++)
+            {
+                xmlWriter.WriteElementString("level", "Level-" + i);
+            }
+
+            xmlWriter.WriteEndElement();
+
+            xmlWriter.Close();
+            xmlStream.Close();
+        }
+    }
+
+    public void SerializeXML()
+    {
+        var xmlSerializer = new XmlSerializer(typeof(List<Weapon>));
+
+        using (FileStream stream = File.Create(_xmlWeapons))
+        {
+            xmlSerializer.Serialize(stream, weaponInventory);
+        }
+    }
+
+    public void DeserializeXML()
+    {
+        if (File.Exists(_xmlWeapons))
+        {
+            var xmlSerializer = new XmlSerializer(typeof(List<Weapon>));
+
+            using (FileStream stream = File.OpenRead(_xmlWeapons))
+            {
+                var weapons = (List<Weapon>)xmlSerializer.Deserialize(stream);
+
+                foreach (var weapon in weapons)
+                {
+                    Debug.LogFormat($"Weapon: {weapon.Name} - Damage: {weapon.Damage}");
+                }
+            }
+        }
     }
 }
