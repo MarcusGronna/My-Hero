@@ -1,7 +1,9 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using UnityEngine;
 using System.Xml;
+using System.Xml.Serialization;
 
 public class DataManager : MonoBehaviour, IManager
 {
@@ -10,6 +12,13 @@ public class DataManager : MonoBehaviour, IManager
     private string _state;
     private string _textFile;
     private string _streamingTextFile;
+    private string _xmlWeapons;
+    private List<Weapon> weaponInventory = new List<Weapon>
+    {
+        new Weapon("Sword of Doom", 100),
+        new Weapon("Butterfly knives", 25),
+        new Weapon("Brass Knuckles", 15)
+    };
 
     public string State
     {
@@ -19,10 +28,12 @@ public class DataManager : MonoBehaviour, IManager
 
     void Awake()
     {
-        _xmlLevelProgress = _dataPath + "Progress_Data.xlm";
         _dataPath = Application.persistentDataPath + "/Player_Data/";
+        _xmlLevelProgress = _dataPath + "Progress_Data.xml";
         _textFile = _dataPath + "Save_Data.txt";
         _streamingTextFile = _dataPath + "Streaming_Save_Data.txt";
+        _xmlWeapons = _dataPath + "WeaponInventory.xml";
+
 
         Debug.Log(_dataPath);
     }
@@ -174,4 +185,13 @@ public class DataManager : MonoBehaviour, IManager
         }
     }
 
+    public void SerializeXML()
+    {
+        var xmlSerializer = new XmlSerializer(typeof(List<Weapon>));
+
+        using (FileStream stream = File.Create(_xmlWeapons))
+        {
+            xmlSerializer.Serialize(stream, weaponInventory);
+        }
+    }
 }
