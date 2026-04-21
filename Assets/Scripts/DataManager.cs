@@ -221,8 +221,10 @@ public class DataManager : MonoBehaviour, IManager
 
     public void SerializeJSON()
     {
-        Weapon sword = new Weapon("Sword of Doom", 100);
-        string jsonString = JsonUtility.ToJson(sword, true);
+        WeaponShop shop = new WeaponShop();
+        shop.inventory = weaponInventory;
+
+        string jsonString = JsonUtility.ToJson(shop, true);
         
         using (StreamWriter stream = File.CreateText(_jsonWeapons))
         {
