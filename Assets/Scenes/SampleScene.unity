@@ -2817,6 +2817,7 @@ GameObject:
   - component: {fileID: 1631742030}
   - component: {fileID: 1631742029}
   - component: {fileID: 1631742031}
+  - component: {fileID: 1631742032}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -2869,6 +2870,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b36cbf735f313644815dcbb1b8305ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DataManager
+--- !u!114 &1631742032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631742028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f85f205d01855843b02df28c9d78c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
 --- !u!1 &1684333987
 GameObject:
   m_ObjectHideFlags: 0
