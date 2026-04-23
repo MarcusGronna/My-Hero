@@ -1,7 +1,10 @@
 using UnityEngine;
+using UnityEngine.Networking;
+using System.Collections;
 
 public class WebRequestManager : MonoBehaviour, IManager
 {
+    private string _url = "https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&current_weather=true";
     private string _state;
     public string State { get => _state; set => _state = value; }
 
@@ -21,5 +24,12 @@ public class WebRequestManager : MonoBehaviour, IManager
     {
         _state = "Web request manager initialized...";
         Debug.Log(_state);
+
+        FetchData();
+    }
+
+    private void FetchData()
+    {
+
     }
 }
