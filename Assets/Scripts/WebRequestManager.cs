@@ -20,6 +20,7 @@ public class WebRequestManager : MonoBehaviour, IManager
     {
         
     }
+
     public void Initialize()
     {
         _state = "Web request manager initialized...";
@@ -30,6 +31,9 @@ public class WebRequestManager : MonoBehaviour, IManager
 
     private void FetchData()
     {
+        var request = UnityWebRequest.Get(_url);
+        request.SendWebRequest();
 
+        Debug.LogFormat("WebRequest.Result: {0}", request.result);
     }
 }
