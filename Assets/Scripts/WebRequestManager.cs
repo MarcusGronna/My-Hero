@@ -21,19 +21,20 @@ public class WebRequestManager : MonoBehaviour, IManager
         
     }
 
+
     public void Initialize()
     {
         _state = "Web request manager initialized...";
         Debug.Log(_state);
 
-        FetchData();
+        StartCoroutine(FetchData());
     }
 
-    private void FetchData()
+    private IEnumerator FetchData()
     {
         var request = UnityWebRequest.Get(_url);
-        request.SendWebRequest();
+        yield return request.SendWebRequest();
 
-        Debug.LogFormat("WebRequest.Result: {0}", request.result);
+        Debug.LogFormat("WebRequest.Result: {1} - {0}  ", request.result, request.method);
     }
 }
