@@ -35,6 +35,15 @@ public class WebRequestManager : MonoBehaviour, IManager
         var request = UnityWebRequest.Get(_url);
         yield return request.SendWebRequest();
 
+        if (request.result == UnityWebRequest.Result.Success)
+        {
+            Debug.Log(request.downloadHandler.text);
+        }
+        else
+        {
+            Debug.Log(request.error);
+        }
+
         Debug.LogFormat("WebRequest.Result: {1} - {0}  ", request.result, request.method);
     }
 }
