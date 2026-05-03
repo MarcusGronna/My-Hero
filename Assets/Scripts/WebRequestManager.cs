@@ -37,7 +37,11 @@ public class WebRequestManager : MonoBehaviour, IManager
 
         if (request.result == UnityWebRequest.Result.Success)
         {
-            Debug.Log(request.downloadHandler.text);
+            string jsonResponse = request.downloadHandler.text;
+            WeatherData weather = JsonUtility.FromJson<WeatherData>(jsonResponse);
+
+            Debug.Log(weather.current_weather.temperature);
+            Debug.Log(weather.current_weather.is_day);
         }
         else
         {

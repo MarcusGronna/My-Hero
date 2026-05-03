@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class WeatherJSON
+public class WeatherData
 {
     public CurrentWeather current_weather;
 }
