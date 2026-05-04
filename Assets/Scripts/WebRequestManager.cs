@@ -7,7 +7,7 @@ public class WebRequestManager : MonoBehaviour, IManager
     private string _url = "https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&current_weather=true";
     private string _state;
     public string State { get => _state; set => _state = value; }
-
+    public Light DirectionalLight;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,6 +42,8 @@ public class WebRequestManager : MonoBehaviour, IManager
 
             Debug.Log(weather.current_weather.temperature);
             Debug.Log(weather.current_weather.is_day);
+
+            UpdateLighting(weather);
         }
         else
         {
@@ -49,5 +51,17 @@ public class WebRequestManager : MonoBehaviour, IManager
         }
 
         Debug.LogFormat("WebRequest.Result: {1} - {0}  ", request.result, request.method);
+    }
+
+    private void UpdateLighting(WeatherData weather)
+    {
+        if (weather.current_weather.is_day == 1)
+        {
+            DirectionalLight.intensity = weather.current_weather.temperature / 4;
+        }
+        else
+        {
+            DirectionalLight.intensity = 0.0f;
+        }
     }
 }
