@@ -50,6 +50,8 @@ public class GameManager : MonoBehaviour, IManager
 
         Debug.Log("Items for sale: " + itemShop.inventory.Count);
 
+        itemShop.AddItem("Sword");
+        Debug.Log("Items for sale: " + itemShop.inventory.Count + "\n Item is: " + itemShop.inventory[0]);
     }
 
     private int _itemsCollected = 0;
