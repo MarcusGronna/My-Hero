@@ -45,6 +45,11 @@ public class GameManager : MonoBehaviour, IManager
         LootStack.Push(new Loot("Golden Key", 3));
         LootStack.Push(new Loot("Pair of Winged Boots", 2));
         LootStack.Push(new Loot("Mythril Bracers", 4));
+
+        var itemShop = new Shop<string>();
+
+        Debug.Log("Items for sale: " + itemShop.inventory.Count);
+
     }
 
     private int _itemsCollected = 0;
