@@ -46,12 +46,18 @@ public class GameManager : MonoBehaviour, IManager
         LootStack.Push(new Loot("Pair of Winged Boots", 2));
         LootStack.Push(new Loot("Mythril Bracers", 4));
 
-        var itemShop = new Shop<string>();
+        var itemShop = new Shop<Collectable>();
 
         Debug.Log("Items for sale: " + itemShop.inventory.Count);
 
-        itemShop.AddItem("Sword");
+        itemShop.AddItem(new Potion());
+        itemShop.AddItem(new Antidote());
+        itemShop.AddItem(new Antidote());
+        itemShop.AddItem(new Antidote());
         Debug.Log("Items for sale: " + itemShop.inventory.Count + "\n Item is: " + itemShop.inventory[0]);
+        Debug.Log("How many Potions? " + itemShop.GetStockCount<Potion>());
+        Debug.Log("How many Antidotes? " + itemShop.GetStockCount<Antidote>());
+
     }
 
     private int _itemsCollected = 0;
