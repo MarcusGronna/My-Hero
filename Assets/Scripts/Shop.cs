@@ -8,4 +8,19 @@ public class Shop<T>
     {
         inventory.Add(item);
     }
+
+    public int GetStockCount<U>()
+    {
+        var stock = 0;
+
+        foreach (var item in inventory)
+        {
+            if (item is U)
+            {
+                stock++;
+            }
+        }
+
+        return stock;
+    }
 }
