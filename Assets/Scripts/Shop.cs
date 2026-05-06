@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-public class Shop<T>
+public class Shop<T> where T : Collectable
 {
     public List<T> inventory = new List<T>();
 
@@ -9,7 +9,7 @@ public class Shop<T>
         inventory.Add(item);
     }
 
-    public int GetStockCount<U>()
+    public int GetStockCount<U>() where U : T 
     {
         var stock = 0;
 
