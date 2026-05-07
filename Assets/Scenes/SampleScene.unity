@@ -2882,6 +2882,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f85f205d01855843b02df28c9d78c16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  DirectionalLight: {fileID: 410087040}
 --- !u!1 &1684333987
 GameObject:
   m_ObjectHideFlags: 0
