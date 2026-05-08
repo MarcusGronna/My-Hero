@@ -1,15 +1,17 @@
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 using CustomExtensions;
 using System.Collections.Generic;
 using System.Linq;
-using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour, IManager
 {
     public Button WinButton;
     public Button LossButton;
+
+    public delegate void DebugDelegate(string newTetx);
+    public DebugDelegate debug = Print;
 
     public int MaxItems = 4;
     public TMP_Text HealthText;
@@ -20,7 +22,8 @@ public class GameManager : MonoBehaviour, IManager
 
     private string _state;
 
-    public string State { 
+    public string State
+    {
         get { return _state; }
         set { _state = value; }
     }
@@ -38,7 +41,10 @@ public class GameManager : MonoBehaviour, IManager
         _state = "Game manager initialized...";
 
         _state.FancyDebug();
-        Debug.Log(State);
+        //Debug.Log(State);
+
+        debug(_state);
+
 
         LootStack.Push(new Loot("Sword of Doom", 5));
         LootStack.Push(new Loot("HP Boost", 1));
@@ -48,20 +54,25 @@ public class GameManager : MonoBehaviour, IManager
 
         var itemShop = new Shop<Collectable>();
 
-        Debug.Log("Items for sale: " + itemShop.inventory.Count);
+        //Debug.Log("Items for sale: " + itemShop.inventory.Count);
 
         itemShop.AddItem(new Potion());
         itemShop.AddItem(new Antidote());
         itemShop.AddItem(new Antidote());
         itemShop.AddItem(new Antidote());
-        Debug.Log("Items for sale: " + itemShop.inventory.Count + "\n Item is: " + itemShop.inventory[0]);
-        Debug.Log("How many Potions? " + itemShop.GetStockCount<Potion>());
-        Debug.Log("How many Antidotes? " + itemShop.GetStockCount<Antidote>());
+        //Debug.Log("Items for sale: " + itemShop.inventory.Count + "\n Item is: " + itemShop.inventory[0]);
+        //Debug.Log("How many Potions? " + itemShop.GetStockCount<Potion>());
+        //Debug.Log("How many Antidotes? " + itemShop.GetStockCount<Antidote>());
 
     }
 
     private int _itemsCollected = 0;
     private int _playerHP = 1;
+
+    public static void Print(string newText)
+    {
+        Debug.Log(newText);
+    }
 
     public int Items
     {
@@ -141,7 +152,7 @@ public class GameManager : MonoBehaviour, IManager
     public void FilterLoot()
     {
         var loot = LootStack.Where(item => LootPredicate(item)).ToList();
-        
+
         foreach (var item in loot)
         {
             Debug.Log($"The filtered loot item is {item.Name}");
