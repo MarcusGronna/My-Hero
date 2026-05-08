@@ -123,7 +123,7 @@ public class GameManager : MonoBehaviour, IManager
 
     public void RestartScene()
     {
-        Utilities.RestartLevel(0);
+        Utilities.RestartLevel(-10);
     }
 
     private void UpdateScene(string progressText)
