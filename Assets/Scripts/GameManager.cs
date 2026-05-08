@@ -44,6 +44,8 @@ public class GameManager : MonoBehaviour, IManager
         //Debug.Log(State);
 
         debug(_state);
+        LogWithDelegate(debug);
+
 
 
         LootStack.Push(new Loot("Sword of Doom", 5));
@@ -72,6 +74,11 @@ public class GameManager : MonoBehaviour, IManager
     public static void Print(string newText)
     {
         Debug.Log(newText);
+    }
+
+    public void LogWithDelegate(DebugDelegate del)
+    {
+        del("Delegating the debug task...");
     }
 
     public int Items
