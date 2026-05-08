@@ -9,6 +9,9 @@ public class PlayerBehaviour : MonoBehaviour
     public LayerMask GroundLayer;
     public GameObject Bullet;
     public float BulletSpeed = 100f;
+
+    public delegate void JumpingEvent();
+    public static event JumpingEvent playerJump;
     
     private float _vInput;
     private float _hInput;
@@ -49,6 +52,7 @@ public class PlayerBehaviour : MonoBehaviour
         if (IsGrounded() && _isJumping)
         {
             _rb.AddForce(Vector3.up * JumpVelocity, ForceMode.Impulse);
+            playerJump();
         }
 
         _isJumping = false;

@@ -28,6 +28,17 @@ public class GameManager : MonoBehaviour, IManager
         set { _state = value; }
     }
 
+    void OnEnable()
+    {
+        PlayerBehaviour.playerJump += HandlePlayerJump;
+        debug("Jump event subscribed...");
+    }
+
+    public void HandlePlayerJump()
+    {
+        debug("Player has jumped...");
+    }
+
     void Start()
     {
         ItemText.text += _itemsCollected;
