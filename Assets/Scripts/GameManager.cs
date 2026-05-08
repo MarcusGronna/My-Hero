@@ -34,6 +34,12 @@ public class GameManager : MonoBehaviour, IManager
         debug("Jump event subscribed...");
     }
 
+    void OnDisable()
+    {
+        PlayerBehaviour.playerJump -= HandlePlayerJump;
+        debug("Jump event unsubscribed...");
+    }
+
     public void HandlePlayerJump()
     {
         debug("Player has jumped...");
