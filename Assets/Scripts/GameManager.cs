@@ -1,4 +1,5 @@
 using CustomExtensions;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -123,7 +124,20 @@ public class GameManager : MonoBehaviour, IManager
 
     public void RestartScene()
     {
-        Utilities.RestartLevel(-10);
+        try
+        {
+            Utilities.RestartLevel(-10);
+            debug("Level successfully restarted...");
+        }
+        catch (ArgumentException ex)
+        {
+            Utilities.RestartLevel(0);
+            debug("Reverting to scene 0: " + ex.ToString());
+        }
+        finally
+        {
+            debug("Level restart has completed...");
+        }
     }
 
     private void UpdateScene(string progressText)
